@@ -66,8 +66,10 @@ tasks:
     summary: |
       Executes the full Go test suite with race detection enabled.
       Uses shuffle=on and count=10 for stronger signal during local verification.
+      A second pass without the race detector runs the tests that skip under it.
     cmds:
       - go test -race -shuffle=on -count=10 ./...
+      - go test -shuffle=on -count=1 ./...
 
   test:coverage:
     desc: Run tests with coverage output
